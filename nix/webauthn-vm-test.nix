@@ -1,7 +1,7 @@
 # WebAuthn acceptance test for vwebbrowser (#819): security keys, with no real
 # key and nobody's hands.
 #
-#   nix build .#checks.x86_64-linux.vwebbrowser-webauthn-vm -L
+#   nix build .#vmTests.x86_64-linux.vwebbrowser-webauthn-vm -L
 #
 # server: vm-common's nginx, plus a relying party (tests/fixtures/webauthn/rp.py,
 #   python-fido2) behind https://site.test/rp/ that verifies every answer on
@@ -79,7 +79,7 @@ in
         description = "WebAuthn relying party (test fixture)";
         wantedBy = ["multi-user.target"];
         serviceConfig = {
-          ExecStart = "${python}/bin/python3 ${./tests/fixtures/webauthn/rp.py} ${host} ${toString rpPort}";
+          ExecStart = "${python}/bin/python3 ${../tests/fixtures/webauthn/rp.py} ${host} ${toString rpPort}";
           DynamicUser = true;
         };
       };

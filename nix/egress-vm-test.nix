@@ -2,7 +2,7 @@
 # the fixture server, a whole browsing session makes no connection the pages
 # did not ask for.
 #
-#   nix build .#checks.x86_64-linux.vwebbrowser-egress-vm -L
+#   nix build .#vmTests.x86_64-linux.vwebbrowser-egress-vm -L
 #
 # The nodes and fixtures are vm-test.nix's (vm-common.nix); only the client
 # gains an nftables output chain:

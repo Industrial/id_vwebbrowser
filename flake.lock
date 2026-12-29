@@ -1,0 +1,62 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795371335,
+        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "vwebbrowser-easylist": "vwebbrowser-easylist",
+        "vwebbrowser-uassets": "vwebbrowser-uassets"
+      }
+    },
+    "vwebbrowser-easylist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798459858,
+        "narHash": "sha256-RyT5ZMClDARdVkSrMaYgQfd9nYpaa6u+QF1PWVl237s=",
+        "owner": "easylist",
+        "repo": "easylist",
+        "rev": "9ad5d0fde46d4106bb77d7e940b61335124442ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "easylist",
+        "ref": "gh-pages",
+        "repo": "easylist",
+        "type": "github"
+      }
+    },
+    "vwebbrowser-uassets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798459643,
+        "narHash": "sha256-bypv398WVhAclZwCHsM7W0RSGp2PBmXRHaTyz8RrnWQ=",
+        "owner": "uBlockOrigin",
+        "repo": "uAssets",
+        "rev": "ec1158ec7042a91bb618119a4e7ffbb1b7835bec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "uBlockOrigin",
+        "repo": "uAssets",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

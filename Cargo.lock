@@ -1547,6 +1547,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "id_vwebbrowser"
+version = "0.5.1"
+dependencies = [
+ "adblock",
+ "authenticator",
+ "base64 0.22.1",
+ "figment",
+ "gtk4",
+ "id_effect",
+ "id_effect_cli",
+ "id_effect_config",
+ "id_effect_fsm",
+ "id_effect_logger",
+ "id_effect_process",
+ "id_effect_sql",
+ "id_effect_tokio",
+ "psl",
+ "serde",
+ "serde_cbor_2",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "url",
+ "voltaic-diag",
+ "voltaic-driver",
+ "webkit6",
+ "zeroize",
+]
+
+[[package]]
 name = "idna"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3524,36 +3554,6 @@ dependencies = [
  "voltaic-ast",
  "voltaic-diag",
  "voltaic-lexer",
-]
-
-[[package]]
-name = "vwebbrowser"
-version = "0.5.1"
-dependencies = [
- "adblock",
- "authenticator",
- "base64 0.22.1",
- "figment",
- "gtk4",
- "id_effect",
- "id_effect_cli",
- "id_effect_config",
- "id_effect_fsm",
- "id_effect_logger",
- "id_effect_process",
- "id_effect_sql",
- "id_effect_tokio",
- "psl",
- "serde",
- "serde_cbor_2",
- "serde_json",
- "sha2",
- "tokio",
- "url",
- "voltaic-diag",
- "voltaic-driver",
- "webkit6",
- "zeroize",
 ]
 
 [[package]]

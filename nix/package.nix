@@ -33,14 +33,14 @@
   # or a dictionary in ~/.config/enchant/hunspell; spell_languages picks.
   spellDictionaries ? [hunspellDicts.en_US],
 }: let
-  # The filter lists' pins are root flake inputs, read from flake.lock (a
+  # The filter lists' pins are flake inputs, read from flake.lock (a
   # commit and its NAR hash) rather than through `inputs`, so the package
   # builds the same from the flake or on its own, and vbump's weekly
-  # per-input PR (.github/workflows/vbump.yml) keeps each fresh, built and
+  # lock bump keeps each fresh, built and
   # gated by CI like every other input. Bump by hand:
   # `nix flake update vwebbrowser-easylist` (or `vwebbrowser-uassets`).
   lockedInput = input: let
-    lock = builtins.fromJSON (builtins.readFile ../../../flake.lock);
+    lock = builtins.fromJSON (builtins.readFile ../flake.lock);
     inherit (lock.nodes.${lock.nodes.root.inputs.${input}}) locked;
   in
     fetchFromGitHub {
@@ -71,7 +71,7 @@
   # The four lists, `!#include`s expanded (uassets-lists.sh, shared with the
   # Flatpak manifest).
   uassetsLists = runCommand "vwebbrowser-uassets-${builtins.substring 0 8 uassets.rev}" {} ''
-    bash ${./uassets-lists.sh} ${uassets} $out
+    bash ${../uassets-lists.sh} ${uassets} $out
   '';
   trustedLists = lib.genAttrs (map (n: "ublock-${n}") uassetsNames) (name: "${uassetsLists}/${name}.txt");
 
@@ -88,7 +88,7 @@
     hash = "sha256-Hwb8zOJGt6E0P+8K9X0sV10zmPnESEMoarUwc1HVRvk=";
   };
   scriptletResources = runCommand "vwebbrowser-scriptlets-${ublock.tag}" {nativeBuildInputs = [nodejs];} ''
-    node ${./scriptlets.mjs} ${ublock} $out
+    node ${../scriptlets.mjs} ${ublock} $out
   '';
 
   # Reader view (src/reader.vlt): Mozilla Readability.js (Apache-2.0),
@@ -120,23 +120,23 @@ in
     version = "0.5.1";
 
     src = lib.fileset.toSource {
-      root = ./.;
+      root = ../.;
       fileset = lib.fileset.unions [
-        ./Cargo.toml
-        ./Cargo.lock
-        ./build.rs
-        ./src
+        ../Cargo.toml
+        ../Cargo.lock
+        ../build.rs
+        ../src
         # Embedded by src/state.vlt (include_str!).
-        ./migrations
+        ../migrations
         # Checked against src/keymap.vlt by a test in src/gtk_edge.rs.
-        ./README.md
+        ../README.md
         # Read by src/import.vlt's tests (fixture browser profiles).
-        ./tests/fixtures/import
+        ../tests/fixtures/import
       ];
     };
 
     cargoLock = {
-      lockFile = ./Cargo.lock;
+      lockFile = ../Cargo.lock;
       outputHashes = cargoGitHashes;
     };
 

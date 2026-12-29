@@ -1,13 +1,13 @@
 # Rendering acceptance test for vwebbrowser: a real X11 session browsing a site
 # served over HTTPS, as the 0.1.0 release gate (leaf-vm-render-release).
 #
-#   nix build .#checks.x86_64-linux.vwebbrowser-vm -L
+#   nix build .#vmTests.x86_64-linux.vwebbrowser-vm -L
 #
 # server: nginx serving tests/fixtures/site/ (plus a web font and two videos
 #   generated below) as https://site.test, with a certificate from a test CA
 #   made at build time.
 # client: X11 + IceWM (nixpkgs' tests/common/x11.nix), auto-login as alice,
-#   the CA in security.pki, and the package from ./default.nix. There is no
+#   the CA in security.pki, and the package from ./package.nix. There is no
 #   GPU, so hardware acceleration is off (it renders blank pages without GL).
 #
 # Every fixture sets document.title to a token only once its check passed
@@ -1181,8 +1181,8 @@ in
       with subtest("user scripts and styles: a script and a site style apply; Disable on vwb:scripts stops the script; a style changed on disk applies without a restart"):
           cfg = "/home/alice/.config/vwebbrowser"
           client.succeed(as_alice(f"mkdir -p {cfg}/scripts {cfg}/styles"))
-          client.succeed(as_alice(f"install -m 0644 ${./tests/fixtures/userscripts/mark.user.js} {cfg}/scripts/mark.user.js"))
-          client.succeed(as_alice(f"install -m 0644 ${./tests/fixtures/userscripts/site.test.css} {cfg}/styles/site.test.css"))
+          client.succeed(as_alice(f"install -m 0644 ${../tests/fixtures/userscripts/mark.user.js} {cfg}/scripts/mark.user.js"))
+          client.succeed(as_alice(f"install -m 0644 ${../tests/fixtures/userscripts/site.test.css} {cfg}/styles/site.test.css"))
           page("userscript.html", "US-SCRIPT-STYLE")
           client.succeed(f"grep -q 'user scripts and styles: 2 active of 2, 0 with problems' {vwb_log}")
           key("ctrl+l")
@@ -1210,8 +1210,8 @@ in
       with subtest("vwb:import lists a LibreWolf profile; its Import adds the bookmarks and visits, a second adds nothing (#500)"):
           lw = "/home/alice/.librewolf"
           client.succeed(as_alice(f"mkdir -p {lw}/wxyz.default"))
-          client.succeed(as_alice(f"install -m 0644 ${./tests/fixtures/import/home/.librewolf/profiles.ini} {lw}/profiles.ini"))
-          client.succeed(as_alice(f"install -m 0644 ${./tests/fixtures/import/home/.librewolf/wxyz.default/places.sqlite} {lw}/wxyz.default/places.sqlite"))
+          client.succeed(as_alice(f"install -m 0644 ${../tests/fixtures/import/home/.librewolf/profiles.ini} {lw}/profiles.ini"))
+          client.succeed(as_alice(f"install -m 0644 ${../tests/fixtures/import/home/.librewolf/wxyz.default/places.sqlite} {lw}/wxyz.default/places.sqlite"))
           before = client.succeed(f"sha256sum {lw}/wxyz.default/places.sqlite")
           page("hints.html", "HINTS-READY")
           for attempt in range(2):

@@ -2,9 +2,9 @@
 # checksummed; flatpak-builder runs the build without network, and nothing is
 # fetched at run time.
 #
-# Build from the crate directory's parent checkout:
+# Build from the repository root:
 #   flatpak-builder --user --install-deps-from=flathub --force-clean \
-#     build-dir rust/tools/vwebbrowser/flatpak/io.github.Industrial.vwebbrowser.yml
+#     build-dir flatpak/io.github.Industrial.vwebbrowser.yml
 #
 # This copy builds the checkout it sits in (`type: dir`, placed where the crate
 # sits in the repository). The Flathub copy replaces that one source with the
