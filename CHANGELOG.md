@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 - 2026-12-30
+
+### Fixes and other changes
+
+- chore(deps): bump 8 dependencies to their latest releases (#4) (68d1ecd)
+- ci: build and lint the Flatpak on release tags (#1) (17283ce)
+
 ## 0.5.1 - 2026-12-29
 
 First version in its own repository: extracted from
