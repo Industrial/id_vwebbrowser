@@ -117,7 +117,7 @@
 in
   rustPlatform.buildRustPackage {
     pname = "vwebbrowser";
-    version = "0.5.2";
+    version = "0.5.3";
 
     src = lib.fileset.toSource {
       root = ../.;
