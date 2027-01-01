@@ -26,7 +26,7 @@
 -- form again with what was cleared (`result_address`: the range and kinds
 -- are in the address, so no text from anywhere is echoed).
 
-import id_effect::{Effect, HNil, effect, fail, succeed, suspend}
+import id_effect::{Effect, HNil, effect, from_result, succeed, suspend}
 import id_effect_sql::{SqlRow, SqlValue}
 
 import crate::pages::{Action, Html, el, join, link, text, void}
@@ -317,17 +317,12 @@ rust """
 
 -- The Effect face (the store's part; WebKit's is the edge's, tabs.vlt).
 
-lifted : given <A: Send + 'static> Result A StateError -> Effect A StateError HNil
-lifted r =
-  | r is Ok a  = succeed a
-  | r is Err e = fail e
-
 -- Now and the start of today (local time), by the store's clock.
 pub clock : given <E: From<StateError> + Send + 'static> Effect (i64, i64) E StateEnv
 clock = effect!
   let st = ~State;
   let rows = ~crate::state::client_of(&st).query(CLOCK_SQL, &[]).map_err(StateError::from);
-  ~suspend(move || lifted(clock_of(&rows)))
+  ~suspend(move || from_result::<_, _, HNil>(clock_of(&rows)))
 
 -- The store's kinds of `kinds` from `since` on; the ids of the download
 -- rows that went (empty unless downloads are cleared).
