@@ -1429,9 +1429,9 @@ checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
 
 [[package]]
 name = "id_effect"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30042bd237da4b9f84f53a157abf20c0a999a5691b4e234e0cc51888454b8101"
+checksum = "41c45ffdb1b1fe34ab12f599cc098a18c584054cac86e7de4916dd9c01ebd3a9"
 dependencies = [
  "flume 0.12.0",
  "futures",
@@ -1445,9 +1445,9 @@ dependencies = [
 
 [[package]]
 name = "id_effect_cli"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e833f68a10ec6439cce232b5d10b8b0e337559c7280f4338f6c778d23a9c1462"
+checksum = "13572e89d91e46567c1c76aa5b6727cf10f846f576ac39f0ef42153e61b654a4"
 dependencies = [
  "clap",
  "id_effect",
@@ -1456,9 +1456,9 @@ dependencies = [
 
 [[package]]
 name = "id_effect_config"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "177d9d3b5306d785aaac608e4e7aca3e59f503c0ab8a4ac908b08fe935c0a6be"
+checksum = "30f300bddae37d43b5dac4516bd7a7a2d59d5fd35ef8007d073527ffc4c086c1"
 dependencies = [
  "figment",
  "id_effect",
@@ -1471,9 +1471,9 @@ dependencies = [
 
 [[package]]
 name = "id_effect_fsm"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec90adecc3adc8f6e6eee318084aadea7f4da21a28f49b3bc5c14f1e81980e70"
+checksum = "fd5ff3444b50da9413ea2585d6aed6352d944267886cba9d42b447f7751848c7"
 dependencies = [
  "id_effect",
  "id_effect_proc_macro",
@@ -1483,9 +1483,9 @@ dependencies = [
 
 [[package]]
 name = "id_effect_logger"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7651b8b5c356a2d2a73448bc99bfd75aed2df0aa65d84c38ac7b31d273bca399"
+checksum = "e5f465090eaa9aab1f9ee5b00e94186c3964d048f8a578b1c78d932ca718a538"
 dependencies = [
  "id_effect",
  "serde",
@@ -1495,15 +1495,15 @@ dependencies = [
 
 [[package]]
 name = "id_effect_macro"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5beb87e349171f6422861291d91706561437f481c4abd032e5d1ea4c0860f00e"
+checksum = "7d5b382d2d05e20adc5c069e93f2643fc7074c2d4ec008be1f5645a3831f8564"
 
 [[package]]
 name = "id_effect_proc_macro"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "166c1f22cfb58dbbf5e202e5d6e3da9d9793205ab8d14cf1297780eed01bf7f3"
+checksum = "b454a6589fdd5a64e5d22abb5e0302fb3e0c567d51b4c0b5574aeed2f827c361"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1512,18 +1512,18 @@ dependencies = [
 
 [[package]]
 name = "id_effect_process"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3cc1ff92aa9cc0c7c05032a7950ebe562152089df9d534efd00908078a9c09f"
+checksum = "3e4cac9ddc588eff40903b89f5bd03172aa52e01b79cc770aed998ee3994730e"
 dependencies = [
  "id_effect",
 ]
 
 [[package]]
 name = "id_effect_sql"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50275e3a20a08690eccc17f9c2d9a8b802b8375f786bd30036d05617fbc817b5"
+checksum = "1e05f7a6bdfa99d7bff0b8bdede0740700939c1507e554e51cd2995524a9b366"
 dependencies = [
  "id_effect",
  "id_effect_proc_macro",
@@ -1538,9 +1538,9 @@ dependencies = [
 
 [[package]]
 name = "id_effect_tokio"
-version = "0.13.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d007a4edd7e3148f2ef08f0865c3f0ce21b7b6e0ba8c9ae1bf32fd9129e6a0c6"
+checksum = "c6205d155b358bee1effe94fd73c2c944b38a5faf56daaf7cd368ce448931940"
 dependencies = [
  "id_effect",
  "tokio",
