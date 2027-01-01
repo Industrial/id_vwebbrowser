@@ -15,7 +15,7 @@
 --
 -- History is kept across runs and is never part of clear-on-exit (#488).
 
-import id_effect::{Effect, HNil, effect, fail, succeed, suspend}
+import id_effect::{Effect, HNil, effect, from_result, succeed, suspend}
 import id_effect_sql::{SqlRow, SqlValue}
 
 import crate::pages::{Action, Html, el, join, link, text, void}
@@ -197,11 +197,6 @@ rust """
 
 -- The Effect face.
 
-lifted : given <A: Send + 'static> Result A StateError -> Effect A StateError HNil
-lifted r =
-  | r is Ok a  = succeed a
-  | r is Err e = fail e
-
 -- A visit to `url`, untitled so far: its row's id (None when the store
 -- answered no id).
 pub visited : given <E: From<StateError> + Send + 'static> String -> Effect (Option u64) E StateEnv
@@ -224,7 +219,7 @@ searched q = effect!
   let st = ~State;
   let (sql, params) = query_for(&q);
   let rows = ~crate::state::client_of(&st).query(sql, &params).map_err(StateError::from);
-  ~suspend(move || lifted(visits_of(&rows)))
+  ~suspend(move || from_result::<_, _, HNil>(visits_of(&rows)))
 
 -- The visit `id` out of the store.
 pub forget : given <E: From<StateError> + Send + 'static> u64 -> Effect () E StateEnv

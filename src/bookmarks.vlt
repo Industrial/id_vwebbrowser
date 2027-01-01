@@ -22,7 +22,7 @@
 import std::collections::BTreeSet
 import std::sync::Arc
 
-import id_effect::{Effect, HNil, effect, fail, succeed, suspend}
+import id_effect::{Effect, HNil, effect, from_result, succeed, suspend}
 import id_effect_sql::{SqlRow, SqlTransaction, SqlValue, with_transaction}
 
 import crate::history::Outcome
@@ -349,17 +349,12 @@ rust """
 
 -- The Effect face.
 
-lifted : given <A: Send + 'static> Result A StateError -> Effect A StateError HNil
-lifted r =
-  | r is Ok a  = succeed a
-  | r is Err e = fail e
-
 -- The first bookmark of `url` (None: not bookmarked).
 pub find : given <E: From<StateError> + Send + 'static> String -> Effect (Option Bookmark) E StateEnv
 find url = effect!
   let st = ~State;
   let rows = ~crate::state::client_of(&st).query(FIND_SQL, &[SqlValue::Text(url)]).map_err(StateError::from);
-  let found = ~suspend(move || lifted(bookmarks_of(&rows)));
+  let found = ~suspend(move || from_result::<_, _, HNil>(bookmarks_of(&rows)));
   found.into_iter().next()
 
 -- Whether `url` is bookmarked (the star).
@@ -420,7 +415,7 @@ pub folders : given <E: From<StateError> + Send + 'static> Effect (Vec Folder) E
 folders = effect!
   let st = ~State;
   let rows = ~crate::state::client_of(&st).query(FOLDERS_SQL, &[]).map_err(StateError::from);
-  ~suspend(move || lifted(folders_of(&rows)))
+  ~suspend(move || from_result::<_, _, HNil>(folders_of(&rows)))
 
 -- The bookmarks for the search `q` (empty: all, in folder order).
 pub listed : given <E: From<StateError> + Send + 'static> String -> Effect (Vec Bookmark) E StateEnv
@@ -428,7 +423,7 @@ listed q = effect!
   let st = ~State;
   let (sql, params) = query_for(&q);
   let rows = ~crate::state::client_of(&st).query(sql, &params).map_err(StateError::from);
-  ~suspend(move || lifted(bookmarks_of(&rows)))
+  ~suspend(move || from_result::<_, _, HNil>(bookmarks_of(&rows)))
 
 -- Ctrl+D on a page at `url` titled `title`: its bookmark (made now if it
 -- has none) as the popover edits it. None for a page that is not
